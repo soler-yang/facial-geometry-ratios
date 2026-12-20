@@ -1,0 +1,38 @@
+{
+  "name": "facial-geometry-ratios",
+  "version": "1.0.0",
+  "description": "Zero-dependency ESM reference implementations of peer-reviewed craniofacial anthropometry formulas (Farkas thirds/fifths/fWHR, golden ratio phi, canthal tilt, Ricketts E-Line, HVID 11.7 mm scaling) and Ottosson OKLab color math.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "anthropometry",
+    "facial-geometry",
+    "golden-ratio",
+    "canthal-tilt",
+    "fwhr",
+    "ricketts-e-line",
+    "hvid",
+    "oklab",
+    "color-analysis",
+    "mediapipe"
+  ],
+  "author": "rockyyang",
+  "license": "MIT",
+  "homepage": "https://thefaceratio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soler-yang/facial-geometry-ratios.git"
+  },
+  "bugs": {
+    "url": "https://github.com/soler-yang/facial-geometry-ratios/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

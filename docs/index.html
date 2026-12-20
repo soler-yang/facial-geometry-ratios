@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>facial-geometry-ratios — Craniofacial Anthropometry & OKLab Calculator</title>
+  <meta name="description" content="Zero-dependency interactive calculator for Farkas facial thirds, golden ratio phi (1.618), canthal tilt, Ricketts E-Line, HVID 11.7 mm scale, and Ottosson OKLab color math." />
+  <style>
+    :root { --bg:#09090b; --card:#111114; --line:#27272a; --ink:#f4f4f5; --muted:#a1a1aa; --gold:#dfc08a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:48px 20px 72px; }
+    h1 { font-size:clamp(1.8rem, 4vw, 2.6rem); margin:0 0 12px; letter-spacing:-0.02em; }
+    p.lead { color:var(--muted); margin:0 0 28px; font-size:1.05rem; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin:24px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .card h2 { font-size:1.05rem; margin:0 0 12px; color:var(--gold); }
+    label { display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted); margin:8px 0; gap:10px; align-items:center; }
+    input { width:92px; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:#09090b; color:var(--ink); font-size:0.9rem; }
+    .out { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-family:ui-monospace, SFMono-Regular, monospace; font-size:0.86rem; color:#e4e4e7; }
+    .swatch { display:inline-block; width:18px; height:18px; border-radius:4px; vertical-align:middle; margin-right:6px; border:1px solid #3f3f46; }
+    footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:0.9rem; }
+    .cta { display:inline-block; margin-top:8px; padding:10px 18px; border-radius:10px; background:var(--gold); color:#09090b; font-weight:600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>facial-geometry-ratios</h1>
+    <p class="lead">Open-source MIT reference math for peer-reviewed facial anthropometry (Farkas 1994, Pallett 2010, Ricketts 1957, Rüfer 2005) and Ottosson (2020) OKLab perceptual color space. Everything executes locally inside your browser.</p>
+    <p>
+      <a class="cta" href="https://thefaceratio.com/">Try Full 478-Landmark Studio on TheFaceRatio →</a>
+      &nbsp;&nbsp;<a href="https://github.com/soler-yang/facial-geometry-ratios">GitHub Source (MIT)</a>
+      &nbsp;&nbsp;<a href="https://thefaceratio.com/embed">Free Embed Widget</a>
+    </p>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Farkas Facial Thirds</h2>
+        <label>Upper Third (px/mm) <input id="t1" type="number" value="62" min="1" /></label>
+        <label>Middle Third (px/mm) <input id="t2" type="number" value="63" min="1" /></label>
+        <label>Lower Third (px/mm) <input id="t3" type="number" value="61" min="1" /></label>
+        <div class="out" id="outThirds"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Golden Ratio (φ = 1.618)</h2>
+        <label>Observed Ratio <input id="phiObs" type="number" step="0.01" value="1.58" min="0.1" /></label>
+        <label>Target Ratio <input id="phiTarget" type="number" step="0.001" value="1.618" min="0.1" /></label>
+        <div class="out" id="outPhi"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. HVID 11.7 mm Scale</h2>
+        <label>Iris Width (px) <input id="irisPx" type="number" value="39" min="1" /></label>
+        <label>Feature Span (px) <input id="spanPx" type="number" value="210" min="1" /></label>
+        <div class="out" id="outHvid"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. sRGB → OKLab Color</h2>
+        <label>Red (0–255) <input id="sr" type="number" value="205" min="0" max="255" /></label>
+        <label>Green (0–255) <input id="sg" type="number" value="165" min="0" max="255" /></label>
+        <label>Blue (0–255) <input id="sb" type="number" value="138" min="0" max="255" /></label>
+        <div class="out" id="outLab"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Explore Related Interactive Tools</h2>
+      <p>
+        Need automatic 478-landmark detection with 3D pose calibration and 0 KB image upload? Explore
+        <a href="https://thefaceratio.com/face-shape-detector">Face Shape Detector</a>,
+        <a href="https://thefaceratio.com/golden-ratio-face-calculator">Golden Ratio Face Calculator</a>,
+        <a href="https://thefaceratio.com/facial-symmetry-test">Facial Symmetry Mirror</a>,
+        <a href="https://thefaceratio.com/canthal-tilt-test">Canthal Tilt Protractor</a>, and
+        <a href="https://thefaceratio.com/seasonal-color-analysis">12-Season OKLab Color Analysis</a> on
+        <a href="https://thefaceratio.com/">TheFaceRatio</a>.
+      </p>
+    </section>
+
+    <footer>
+      Educational, non-medical math reference only (18+). HVID pixel-to-millimeter estimates never replace an optometrist's clinical prescription.
+      Published under MIT License · Reference implementation at <a href="https://thefaceratio.com/guides/golden-ratio-face-science-explained">TheFaceRatio Science Guides</a>.
+    </footer>
+  </main>
+  <script type="module">
+    const val = (id) => Number(document.getElementById(id).value) || 0;
+    const srgbLin = (c) => { const x = Math.max(0, Math.min(255, c))/255; return x <= 0.04045 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4); };
+    function update() {
+      const a = Math.max(1, val("t1")), b = Math.max(1, val("t2")), c = Math.max(1, val("t3"));
+      const tot = a + b + c;
+      document.getElementById("outThirds").textContent = `Upper ${(a/tot*100).toFixed(1)}% · Mid ${(b/tot*100).toFixed(1)}% · Lower ${(c/tot*100).toFixed(1)}%`;
+
+      const obs = val("phiObs"), tgt = Math.max(0.01, val("phiTarget"));
+      const score = Math.max(0, Math.min(100, (1 - Math.abs(obs - tgt)/tgt)*100));
+      document.getElementById("outPhi").textContent = `Closeness: ${score.toFixed(2)}% (Δ ${(obs - tgt).toFixed(3)})`;
+
+      const mm = 11.7 / Math.max(1, val("irisPx")) * val("spanPx");
+      document.getElementById("outHvid").textContent = `Estimated span: ${mm.toFixed(1)} mm (non-clinical)`;
+
+      const r = val("sr"), g = val("sg"), bl = val("sb");
+      const lr = srgbLin(r), lg = srgbLin(g), lb = srgbLin(bl);
+      const l_ = Math.cbrt(0.4122214708*lr + 0.5363325363*lg + 0.0514459929*lb);
+      const m_ = Math.cbrt(0.2119034982*lr + 0.6806995451*lg + 0.1073969566*lb);
+      const s_ = Math.cbrt(0.0883024619*lr + 0.2817188376*lg + 0.6299787005*lb);
+      const L = 0.2104542553*l_ + 0.793617785*m_ - 0.0040720468*s_;
+      const okA = 1.9779984951*l_ - 2.428592205*m_ + 0.4505937099*s_;
+      const okB = 0.0259040371*l_ + 0.7827717662*m_ - 0.808675766*s_;
+      const C = Math.hypot(okA, okB);
+      let H = Math.atan2(okB, okA) * 180 / Math.PI; if (H < 0) H += 360;
+      document.getElementById("outLab").innerHTML = `<span class="swatch" style="background:rgb(${r},${g},${bl})"></span>L=${L.toFixed(3)} · C=${C.toFixed(3)} · H=${H.toFixed(1)}°`;
+    }
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>
